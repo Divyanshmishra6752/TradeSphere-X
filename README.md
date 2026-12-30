@@ -1,3 +1,11 @@
+<img width="1917" height="937" alt="Screenshot 2026-12-31 014818" src="https://github.com/user-attachments/assets/9e235459-95c5-4618-845d-94d24f30596e" />
+<img width="1917" height="937" alt="Screenshot 2026-12-31 014835" src="https://github.com/user-attachments/assets/584e20be-ae3f-46d0-b841-e19532592a53" />
+<img width="1917" height="942" alt="Screenshot 2026-12-31 014855" src="https://github.com/user-attachments/assets/f1bdc6ee-3630-4109-98d6-8467cde69f1a" />
+<img width="1917" height="936" alt="Screenshot 2026-12-31 014911" src="https://github.com/user-attachments/assets/27ebb7e4-ca44-467a-9632-33086ec2f072" />
+<img width="1917" height="936" alt="Screenshot 2026-12-31 014931" src="https://github.com/user-attachments/assets/8746248c-245c-40b3-8186-5d4cea06e99d" />
+<img width="1917" height="940" alt="Screenshot 2026-12-31 014920" src="https://github.com/user-attachments/assets/a9517e51-2ea2-4190-bbd2-6b7c328c4d11" />
+<img width="1917" height="935" alt="Screenshot 2026-12-31 014944" src="https://github.com/user-attachments/assets/a176b4da-3a89-4bd1-9fa3-2431c5f47b41" />
+<img width="1917" height="943" alt="Screenshot 2026-12-31 014950" src="https://github.com/user-attachments/assets/cb8b988a-3b14-4e54-b175-c7fddc60874b" />
 # TradeSphere X | Financial Intelligence Platform
 
 **An India-focused financial market research, portfolio analytics and risk intelligence platform built with Python and Streamlit.**
