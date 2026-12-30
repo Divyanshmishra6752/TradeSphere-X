@@ -1,0 +1,9 @@
+[data-testid="stSidebar"] { border-right: 1px solid #24415f; }
+[data-testid="stMetric"] {
+  background: #10243B; border: 1px solid #24415f; border-radius: 8px;
+  padding: 1rem 1.2rem; transition: border-color .15s;
+}
+[data-testid="stMetric"]:hover { border-color: #36C5F0; }
+[data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { letter-spacing: -0.01em; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
