@@ -37,7 +37,8 @@ It brings together fundamental analysis, technical analysis, portfolio analytics
 - Support and resistance analysis.
 - Historical price data export.
 
-  <img width="1917" height="937" alt="Screenshot 2026-12-31 014818" src="https://github.com/user-attachments/assets/9e235459-95c5-4618-845d-94d24f30596e" />
+ <img width="1917" height="936" alt="Screenshot 2026-12-31 014911" src="https://github.com/user-attachments/assets/f4134289-d27a-4858-9e94-b381ca15ec93" />
+
   
 
 ### 3. Portfolio Management
@@ -56,7 +57,8 @@ It brings together fundamental analysis, technical analysis, portfolio analytics
 - Quantitative portfolio optimisation.
 - Risk and return assessment.
 
-  <img width="1917" height="937" alt="Screenshot 2026-12-31 014835" src="https://github.com/user-attachments/assets/f0f34648-1461-498d-bc59-60cdede02cd3" />
+ <img width="1917" height="942" alt="Screenshot 2026-12-31 014855" src="https://github.com/user-attachments/assets/f24a700b-8856-45a4-b1a9-18ec7eb7403b" />
+
 
 
 ### 5. Risk Intelligence
@@ -70,7 +72,8 @@ It brings together fundamental analysis, technical analysis, portfolio analytics
 - Reverse stress testing.
 - Monte Carlo market simulations.
 
-  <img width="1917" height="937" alt="Screenshot 2026-12-31 014835" src="https://github.com/user-attachments/assets/2ecb5ecc-aa99-4948-a6cc-a8d525e2facc" />
+  <img width="1917" height="940" alt="Screenshot 2026-12-31 014920" src="https://github.com/user-attachments/assets/246b7c4b-1646-4013-ab00-5e2ba0a300d8" />
+
 
 
 ### 6. Quantitative Research
@@ -80,7 +83,8 @@ It brings together fundamental analysis, technical analysis, portfolio analytics
 - Performance and risk metrics.
 - Quantitative market research.
 
-<img width="1917" height="936" alt="Screenshot 2026-12-31 014931" src="https://github.com/user-attachments/assets/4f02d8bd-a70d-4266-9d83-1fc217cb2612" />
+<img width="1917" height="936" alt="Screenshot 2026-12-31 014931" src="https://github.com/user-attachments/assets/5c55c107-65fe-45d9-92b3-cf9fc7766312" />
+
 
 
 ### 7. Equity Research
