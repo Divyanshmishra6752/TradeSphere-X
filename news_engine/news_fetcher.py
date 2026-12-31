@@ -2,7 +2,7 @@
 """
 TradeSphere X - News Fetcher
 
-Retrieves stock-related news through Google News RSS.
+Retrieves Indian stock-related news through Google News RSS.
 
 No paid API key is required.
 
@@ -26,9 +26,7 @@ from email.utils import parsedate_to_datetime
 from html import unescape
 
 
-GOOGLE_NEWS_RSS_URL = (
-    "https://news.google.com/rss/search"
-)
+GOOGLE_NEWS_RSS_URL = "https://news.google.com/rss/search"
 
 
 class NewsFetchError(Exception):
@@ -41,23 +39,14 @@ def _clean_html(value: str) -> str:
     if not value:
         return ""
 
-    value = re.sub(
-        r"<[^>]+>",
-        " ",
-        value,
-    )
-
+    value = re.sub(r"<[^>]+>", " ", value)
     value = unescape(value)
 
-    return re.sub(
-        r"\s+",
-        " ",
-        value,
-    ).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 
 def _parse_publication_date(value: str):
-    """Convert an RSS publication date into a datetime."""
+    """Convert an RSS publication date into a timezone-aware datetime."""
 
     if not value:
         return None
@@ -66,49 +55,65 @@ def _parse_publication_date(value: str):
         parsed = parsedate_to_datetime(value)
 
         if parsed.tzinfo is None:
-            parsed = parsed.replace(
-                tzinfo=timezone.utc
-            )
+            parsed = parsed.replace(tzinfo=timezone.utc)
 
-        return parsed
+        return parsed.astimezone(timezone.utc)
 
     except (TypeError, ValueError, OverflowError):
         return None
 
 
 def _build_search_query(
-    company_name: str,
-    ticker: str = None,
+    company_name: str = "",
+    ticker: str = "",
 ) -> str:
     """Build a stock-specific Google News search query."""
 
-    company_name = (company_name or "").strip()
-    ticker = (ticker or "").strip()
+    if not isinstance(company_name, str):
+        raise ValueError("company_name must be a string.")
+
+    if not isinstance(ticker, str):
+        raise ValueError("ticker must be a string.")
+
+    company_name = company_name.strip()
+    ticker = ticker.strip().upper()
 
     if not company_name and not ticker:
         raise ValueError(
             "Provide a company name or stock ticker."
         )
 
+    # Remove recognized exchange suffixes.
+    if ticker.endswith(".NS") or ticker.endswith(".BO"):
+        ticker = ticker.rsplit(".", 1)[0]
+
     search_parts = []
 
     if company_name:
-        search_parts.append(
-            f'"{company_name}"'
+        search_parts.append(f'"{company_name}"')
+
+    if ticker and ticker.casefold() != company_name.casefold():
+        search_parts.append(ticker)
+
+    return f"({' OR '.join(search_parts)}) stock"
+
+
+def _is_valid_article_url(url: str) -> bool:
+    """Check whether an article URL is a valid HTTP or HTTPS URL."""
+
+    if not isinstance(url, str) or not url.strip():
+        return False
+
+    try:
+        parsed = urllib.parse.urlparse(url.strip())
+
+        return (
+            parsed.scheme.lower() in {"http", "https"}
+            and bool(parsed.netloc)
         )
 
-    if ticker:
-        clean_ticker = ticker.upper().replace(
-            ".NS", ""
-        ).replace(".BO", "")
-
-        # Avoid adding the same name twice.
-        if clean_ticker.lower() != company_name.lower():
-            search_parts.append(
-                clean_ticker
-            )
-
-    return " OR ".join(search_parts) + " stock"
+    except ValueError:
+        return False
 
 
 def _fetch_rss_feed(
@@ -119,11 +124,16 @@ def _fetch_rss_feed(
 ) -> list:
     """Fetch and parse one Google News RSS feed."""
 
+    language = language.strip()
+    country = country.strip().upper()
+
+    language_code = language.split("-")[0]
+
     params = {
         "q": search_query,
         "hl": language,
         "gl": country,
-        "ceid": f"{country}:{language.split('-')[0]}",
+        "ceid": f"{country}:{language_code}",
     }
 
     url = (
@@ -182,6 +192,9 @@ def _fetch_rss_feed(
             default="",
         ).strip()
 
+        if not title or not _is_valid_article_url(link):
+            continue
+
         description = _clean_html(
             item.findtext(
                 "description",
@@ -192,7 +205,7 @@ def _fetch_rss_feed(
         source_element = item.find("source")
 
         source = (
-            source_element.text.strip()
+            _clean_html(source_element.text)
             if source_element is not None
             and source_element.text
             else "Unknown source"
@@ -206,9 +219,6 @@ def _fetch_rss_feed(
         published_at = _parse_publication_date(
             publication_text
         )
-
-        if not title or not link:
-            continue
 
         articles.append({
             "title": title,
@@ -267,16 +277,20 @@ def fetch_stock_news(
         If news retrieval fails.
     """
 
-    if not isinstance(max_results, int) or isinstance(
-        max_results, bool
-    ) or max_results < 1:
+    if (
+        not isinstance(max_results, int)
+        or isinstance(max_results, bool)
+        or max_results < 1
+    ):
         raise ValueError(
             "max_results must be a positive integer."
         )
 
-    if not isinstance(timeout, int) or isinstance(
-        timeout, bool
-    ) or timeout < 1:
+    if (
+        not isinstance(timeout, int)
+        or isinstance(timeout, bool)
+        or timeout < 1
+    ):
         raise ValueError(
             "timeout must be a positive integer."
         )
@@ -292,8 +306,8 @@ def fetch_stock_news(
         )
 
     search_query = _build_search_query(
-        company_name,
-        ticker,
+        company_name=company_name,
+        ticker=ticker,
     )
 
     articles = _fetch_rss_feed(
@@ -305,20 +319,15 @@ def fetch_stock_news(
 
     # Remove duplicate articles.
     unique_articles = {}
-    
+
     for article in articles:
 
-        key = (
-            article["url"].strip().lower()
-            or article["title"].strip().lower()
-        )
+        key = article["url"].strip().casefold()
 
         if key not in unique_articles:
             unique_articles[key] = article
 
-    articles = list(
-        unique_articles.values()
-    )
+    articles = list(unique_articles.values())
 
     # Newest articles first.
     articles.sort(
