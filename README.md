@@ -21,6 +21,8 @@ It brings together fundamental analysis, technical analysis, portfolio analytics
 - Market indicators and portfolio overview.
 - Interactive financial visualisations.
 
+  <img width="1917" height="937" alt="Screenshot 2026-12-31 014818" src="https://github.com/user-attachments/assets/9e235459-95c5-4618-845d-94d24f30596e" />
+
 ### 2. NSE Stock Screener
 - Search NSE-listed companies.
 - Retrieve historical stock market data through Yahoo Finance.
@@ -35,6 +37,10 @@ It brings together fundamental analysis, technical analysis, portfolio analytics
 - Support and resistance analysis.
 - Historical price data export.
 
+ <img width="1917" height="936" alt="Screenshot 2026-12-31 014911" src="https://github.com/user-attachments/assets/f4134289-d27a-4858-9e94-b381ca15ec93" />
+
+  
+
 ### 3. Portfolio Management
 - Record portfolio transactions.
 - Track holdings and investment values.
@@ -43,10 +49,17 @@ It brings together fundamental analysis, technical analysis, portfolio analytics
 - Manual market price updates.
 - Portfolio Monte Carlo simulation.
 
+  <img width="1917" height="937" alt="Screenshot 2026-12-31 014835" src="https://github.com/user-attachments/assets/241da7ca-256d-4a2f-a2d7-36157c8d3504" />
+
+
 ### 4. Portfolio Optimization
 - Portfolio allocation analysis.
 - Quantitative portfolio optimisation.
 - Risk and return assessment.
+
+ <img width="1917" height="942" alt="Screenshot 2026-12-31 014855" src="https://github.com/user-attachments/assets/f24a700b-8856-45a4-b1a9-18ec7eb7403b" />
+
+
 
 ### 5. Risk Intelligence
 - Portfolio volatility and Sharpe ratio.
@@ -59,6 +72,10 @@ It brings together fundamental analysis, technical analysis, portfolio analytics
 - Reverse stress testing.
 - Monte Carlo market simulations.
 
+  <img width="1917" height="940" alt="Screenshot 2026-12-31 014920" src="https://github.com/user-attachments/assets/246b7c4b-1646-4013-ab00-5e2ba0a300d8" />
+
+
+
 ### 6. Quantitative Research
 - Historical return analysis.
 - Technical indicator calculations.
@@ -66,11 +83,17 @@ It brings together fundamental analysis, technical analysis, portfolio analytics
 - Performance and risk metrics.
 - Quantitative market research.
 
+<img width="1917" height="936" alt="Screenshot 2026-12-31 014931" src="https://github.com/user-attachments/assets/5c55c107-65fe-45d9-92b3-cf9fc7766312" />
+
+
+
 ### 7. Equity Research
 - Company financial analysis.
 - Fundamental financial metrics.
 - Financial statement-based research.
 - Company valuation analysis.
+<img width="1917" height="935" alt="Screenshot 2026-12-31 014944" src="https://github.com/user-attachments/assets/fbd0eeca-1d0f-415a-b403-a84575614c9a" />
+
 
 ### 8. DCF Valuation
 - Discounted Cash Flow valuation.
@@ -78,12 +101,16 @@ It brings together fundamental analysis, technical analysis, portfolio analytics
 - Weighted Average Cost of Capital (WACC).
 - Terminal value calculation.
 - Sensitivity analysis using WACC and terminal growth assumptions.
+- 
 
 ### 9. Options Analytics
 - Options pricing calculations.
 - Options payoff analysis.
 - Strategy payoff visualisations.
 - Options-related quantitative analysis.
+
+<img width="1917" height="943" alt="Screenshot 2026-12-31 014950" src="https://github.com/user-attachments/assets/9a14fec1-dc51-4bec-8e59-ee6f1de86655" />
+
 
 ---
 
@@ -268,7 +295,6 @@ It does not provide personalised investment advice, guaranteed returns or recomm
 
 **Project:** TradeSphere X  
 **Domain:** Financial Technology | Equity Research | Quantitative Finance | Risk Analytics  
-**Primary Market Focus:** Indian Financial Markets
 
 ---
 
