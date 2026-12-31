@@ -31,7 +31,8 @@ NAVIGATION = {
     "⌁  Risk Intelligence": "Risk Intelligence",
     "◉  Quantitative Research": "Quantitative Research",
     "⌂  Equity Research": "Equity Research",
-    "◇  Options Analytics": "Options Analytics"
+    "◇  Options Analytics": "Options Analytics",
+    "🤖  ML Intelligence": "ML Intelligence"
 }
 
 

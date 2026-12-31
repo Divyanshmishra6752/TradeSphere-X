@@ -608,7 +608,18 @@ elif selected_page == "Options Analytics":
 
 
 # ==================================================
-# 15. FOOTER
+# 15. ML INTELLIGENCE
+# ==================================================
+
+elif selected_page == "ML Intelligence":
+
+    from pages.ml_intelligence import render_ml_intelligence_page
+
+    render_ml_intelligence_page()
+
+
+# ==================================================
+# 16. FOOTER
 # ==================================================
 
 render_html("""

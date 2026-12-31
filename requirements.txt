@@ -1,3 +1,4 @@
+
 streamlit
 pandas
 numpy
@@ -8,3 +9,8 @@ yfinance
 pytest
 python-dateutil
 reportlab
+
+# Machine Learning
+scikit-learn
+joblib
+statsmodels
