@@ -1,16 +1,37 @@
+﻿# TradeSphere X - Production Dependencies
 
-streamlit
-pandas
-numpy
-plotly
-scipy
-sqlalchemy
-yfinance
-pytest
-python-dateutil
-reportlab
+# Core Application
+streamlit==1.69.0
+
+# Data Processing
+pandas>=2.2,<3.0
+numpy>=1.26,<3.0
+
+# Visualization
+plotly>=5.24,<7.0
+
+# Scientific Computing
+scipy>=1.13,<2.0
+statsmodels>=0.14,<1.0
+
+# Financial Market Data
+yfinance>=0.2.50,<2.0
+requests>=2.32,<3.0
+python-dateutil>=2.9,<3.0
+
+# Database
+SQLAlchemy>=2.0,<3.0
 
 # Machine Learning
-scikit-learn
-joblib
-statsmodels
+scikit-learn>=1.5,<2.0
+joblib>=1.4,<2.0
+
+# Authentication
+Authlib>=1.8,<2.0
+httpx2
+
+# Reporting
+reportlab>=4.2,<5.0
+
+# Testing
+pytest>=8.0,<10.0

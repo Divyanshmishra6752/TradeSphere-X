@@ -112,7 +112,7 @@ def show_feature_importance(data, title):
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -374,7 +374,7 @@ def render_ml_intelligence_page():
 
         st.plotly_chart(
             price_fig,
-            use_container_width=True
+            width="stretch"
         )
 
     st.divider()
@@ -471,7 +471,7 @@ def render_ml_intelligence_page():
 
                     st.plotly_chart(
                         fig,
-                        use_container_width=True
+                        width="stretch"
                     )
 
                     st.markdown("### When did these behaviours occur?")
@@ -490,14 +490,14 @@ def render_ml_intelligence_page():
 
                     st.plotly_chart(
                         fig,
-                        use_container_width=True
+                        width="stretch"
                     )
 
                     st.markdown("### Understand each group")
 
                     st.dataframe(
                         summary,
-                        use_container_width=True,
+                        width="stretch",
                         hide_index=True
                     )
 
@@ -604,7 +604,7 @@ def render_ml_intelligence_page():
 
                     st.dataframe(
                         predictions.tail(30),
-                        use_container_width=True,
+                        width="stretch",
                         hide_index=True
                     )
 
@@ -695,7 +695,7 @@ def render_ml_intelligence_page():
 
                         st.dataframe(
                             rankings,
-                            use_container_width=True,
+                            width="stretch",
                             hide_index=True
                         )
 
@@ -717,7 +717,7 @@ def render_ml_intelligence_page():
 
                             st.plotly_chart(
                                 fig,
-                                use_container_width=True
+                                width="stretch"
                             )
 
                         st.markdown("### How did the model perform?")
@@ -854,7 +854,7 @@ def render_ml_intelligence_page():
 
                     st.plotly_chart(
                         fig,
-                        use_container_width=True
+                        width="stretch"
                     )
 
                     st.markdown("### Observations that need attention")
@@ -865,7 +865,7 @@ def render_ml_intelligence_page():
                     ):
                         st.dataframe(
                             anomaly_records,
-                            use_container_width=True,
+                            width="stretch",
                             hide_index=True
                         )
                     else:
@@ -877,7 +877,7 @@ def render_ml_intelligence_page():
 
                     st.dataframe(
                         summary["severity_summary"],
-                        use_container_width=True,
+                        width="stretch",
                         hide_index=True
                     )
 
@@ -1039,7 +1039,7 @@ def render_ml_intelligence_page():
 
                         st.dataframe(
                             result["fold_metrics"],
-                            use_container_width=True,
+                            width="stretch",
                             hide_index=True
                         )
 
@@ -1075,14 +1075,14 @@ def render_ml_intelligence_page():
 
                         st.plotly_chart(
                             fig,
-                            use_container_width=True
+                            width="stretch"
                         )
 
                         st.markdown("### Recent validation results")
 
                         st.dataframe(
                             prediction_data.tail(30),
-                            use_container_width=True,
+                            width="stretch",
                             hide_index=True
                         )
 

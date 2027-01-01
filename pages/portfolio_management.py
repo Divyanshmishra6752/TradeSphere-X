@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
@@ -33,14 +32,17 @@ from database.price_repository import (
 
 from database.db import SessionLocal
 from database.models import Transaction
+from database.user_repository import assert_portfolio_owner
 
 
 # ==================================================
 # 1. TRANSACTION HISTORY
 # ==================================================
 
-def get_saved_transactions(portfolio_id):
-    """Fetch transaction history from SQLite."""
+def get_saved_transactions(user_id, portfolio_id):
+    """Fetch transaction history after verifying portfolio ownership."""
+
+    assert_portfolio_owner(user_id, portfolio_id)
 
     with SessionLocal() as db:
 
@@ -79,7 +81,11 @@ def get_saved_transactions(portfolio_id):
 # 2. PORTFOLIO MONTE CARLO SIMULATION
 # ==================================================
 
-def render_portfolio_monte_carlo(holdings_df):
+def render_portfolio_monte_carlo(holdings_df, user_id):
+
+    # Keep simulation results isolated between authenticated accounts.
+    report_state_key = f"tradesphere_portfolio_monte_carlo_report_{user_id}"
+    settings_state_key = f"tradesphere_portfolio_monte_carlo_settings_{user_id}"
 
     st.subheader("Portfolio Monte Carlo Simulation")
 
@@ -96,10 +102,6 @@ def render_portfolio_monte_carlo(holdings_df):
         )
 
         return
-
-    # --------------------------------------------------
-    # PREPARE CURRENT PORTFOLIO ALLOCATION
-    # --------------------------------------------------
 
     required_columns = ["Symbol", "Market Value"]
 
@@ -154,10 +156,6 @@ def render_portfolio_monte_carlo(holdings_df):
         allocation_df["Weight"] * 100
     )
 
-    # --------------------------------------------------
-    # CURRENT PORTFOLIO ALLOCATION
-    # --------------------------------------------------
-
     st.markdown("#### Your Current Portfolio Allocation")
 
     display_allocation = allocation_df[
@@ -176,7 +174,7 @@ def render_portfolio_monte_carlo(holdings_df):
 
     st.dataframe(
         display_allocation,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -186,10 +184,6 @@ def render_portfolio_monte_carlo(holdings_df):
     )
 
     st.divider()
-
-    # --------------------------------------------------
-    # SIMULATION SETTINGS
-    # --------------------------------------------------
 
     st.markdown("#### Simulation Settings")
 
@@ -233,12 +227,8 @@ def render_portfolio_monte_carlo(holdings_df):
 
         run_simulation = st.form_submit_button(
             "Run Portfolio Monte Carlo",
-            use_container_width=True
+            width="stretch"
         )
-
-    # --------------------------------------------------
-    # EXECUTE SIMULATION
-    # --------------------------------------------------
 
     if run_simulation:
 
@@ -264,10 +254,6 @@ def render_portfolio_monte_carlo(holdings_df):
         status_text = st.empty()
 
         try:
-
-            # ------------------------------------------
-            # FETCH HISTORICAL STOCK PRICES
-            # ------------------------------------------
 
             for index, symbol in enumerate(symbols):
 
@@ -315,10 +301,6 @@ def render_portfolio_monte_carlo(holdings_df):
                     (index + 1) / len(symbols)
                 )
 
-            # ------------------------------------------
-            # ALIGN ALL STOCK PRICE SERIES
-            # ------------------------------------------
-
             status_text.write(
                 "Aligning historical stock prices..."
             )
@@ -337,10 +319,6 @@ def render_portfolio_monte_carlo(holdings_df):
                     "Insufficient overlapping historical data "
                     "for the selected stocks."
                 )
-
-            # ------------------------------------------
-            # RUN PORTFOLIO MONTE CARLO ENGINE
-            # ------------------------------------------
 
             status_text.write(
                 "Running portfolio simulations..."
@@ -361,14 +339,9 @@ def render_portfolio_monte_carlo(holdings_df):
                 random_seed=42
             )
 
-            # Store results in session state.
-            st.session_state[
-                "portfolio_monte_carlo_report"
-            ] = report
+            st.session_state[report_state_key] = report
 
-            st.session_state[
-                "portfolio_monte_carlo_settings"
-            ] = {
+            st.session_state[settings_state_key] = {
                 "symbols": symbols,
                 "weights": weights,
                 "period": historical_period,
@@ -397,17 +370,9 @@ def render_portfolio_monte_carlo(holdings_df):
 
             return
 
-    # --------------------------------------------------
-    # DISPLAY SAVED SIMULATION RESULTS
-    # --------------------------------------------------
+    report = st.session_state.get(report_state_key)
 
-    report = st.session_state.get(
-        "portfolio_monte_carlo_report"
-    )
-
-    settings = st.session_state.get(
-        "portfolio_monte_carlo_settings"
-    )
+    settings = st.session_state.get(settings_state_key)
 
     if report is None:
 
@@ -438,7 +403,6 @@ def render_portfolio_monte_carlo(holdings_df):
 
         return
 
-    # Check whether the portfolio allocation has changed.
     saved_weights = settings.get("weights", {})
 
     weights_changed = any(
@@ -464,10 +428,6 @@ def render_portfolio_monte_carlo(holdings_df):
 
     st.divider()
 
-    # --------------------------------------------------
-    # SIMULATION INFORMATION
-    # --------------------------------------------------
-
     st.markdown("#### Simulation Overview")
 
     info1, info2, info3, info4 = st.columns(4)
@@ -491,10 +451,6 @@ def render_portfolio_monte_carlo(holdings_df):
         "Historical Period",
         settings["period"]
     )
-
-    # --------------------------------------------------
-    # FINAL PORTFOLIO VALUE
-    # --------------------------------------------------
 
     st.markdown("#### Possible Portfolio Outcomes")
 
@@ -534,10 +490,6 @@ def render_portfolio_monte_carlo(holdings_df):
 
     st.divider()
 
-    # --------------------------------------------------
-    # PROFIT AND LOSS PROBABILITIES
-    # --------------------------------------------------
-
     st.markdown("#### Probability Analysis")
 
     probability1, probability2, probability3 = st.columns(3)
@@ -565,10 +517,6 @@ def render_portfolio_monte_carlo(holdings_df):
 
     st.divider()
 
-    # --------------------------------------------------
-    # FINAL VALUE DISTRIBUTION
-    # --------------------------------------------------
-
     st.markdown("#### Distribution of Final Portfolio Values")
 
     simulation_df = report["simulation_summary"]
@@ -584,10 +532,6 @@ def render_portfolio_monte_carlo(holdings_df):
     )
 
     st.divider()
-
-    # --------------------------------------------------
-    # SIMULATED PORTFOLIO PATHS
-    # --------------------------------------------------
 
     st.markdown("#### Simulated Portfolio Growth")
 
@@ -642,12 +586,8 @@ def render_portfolio_monte_carlo(holdings_df):
 
     st.plotly_chart(
         fig_paths,
-        use_container_width=True
+        width="stretch"
     )
-
-    # --------------------------------------------------
-    # PERCENTILE TABLE
-    # --------------------------------------------------
 
     st.markdown("#### Portfolio Value at Different Percentiles")
 
@@ -667,15 +607,11 @@ def render_portfolio_monte_carlo(holdings_df):
 
     st.dataframe(
         percentile_display,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
     st.divider()
-
-    # --------------------------------------------------
-    # DRAWDOWN ANALYSIS
-    # --------------------------------------------------
 
     st.markdown("#### Portfolio Drawdown Analysis")
 
@@ -720,10 +656,6 @@ def render_portfolio_monte_carlo(holdings_df):
 
     st.divider()
 
-    # --------------------------------------------------
-    # RISK PERCENTILES
-    # --------------------------------------------------
-
     st.markdown("#### Final Portfolio Value Risk Levels")
 
     risk_table = pd.DataFrame({
@@ -751,13 +683,9 @@ def render_portfolio_monte_carlo(holdings_df):
 
     st.dataframe(
         risk_table,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
-
-    # --------------------------------------------------
-    # EXPORT SIMULATION RESULTS
-    # --------------------------------------------------
 
     st.markdown("#### Download Simulation Results")
 
@@ -774,7 +702,7 @@ def render_portfolio_monte_carlo(holdings_df):
             data=simulation_csv,
             file_name="tradesphere_portfolio_monte_carlo.csv",
             mime="text/csv",
-            use_container_width=True
+            width="stretch"
         )
 
     with export_col2:
@@ -788,12 +716,8 @@ def render_portfolio_monte_carlo(holdings_df):
             data=percentile_csv,
             file_name="tradesphere_portfolio_percentiles.csv",
             mime="text/csv",
-            use_container_width=True
+            width="stretch"
         )
-
-    # --------------------------------------------------
-    # MODEL EXPLANATION
-    # --------------------------------------------------
 
     with st.expander(
         "Understand How Portfolio Monte Carlo Works"
@@ -864,20 +788,33 @@ def render_portfolio_page():
     )
 
     # --------------------------------------------------
-    # LOAD PORTFOLIO FROM SQLITE
+    # LOAD THE SIGNED-IN USER'S PRIVATE PORTFOLIO
     # --------------------------------------------------
 
-    if "portfolio_id" not in st.session_state:
+    user_id = st.session_state.get("tradesphere_user_id")
 
-        st.session_state.portfolio_id = (
-            get_or_create_default_portfolio()
+    if (
+        not isinstance(user_id, int)
+        or isinstance(user_id, bool)
+        or user_id <= 0
+    ):
+        st.warning(
+            "Sign in to access your private portfolio, transactions "
+            "and saved market prices."
         )
+        return
 
-    portfolio_id = st.session_state.portfolio_id
+    portfolio_id = get_or_create_default_portfolio(user_id)
 
-    portfolio = load_portfolio(portfolio_id)
+    portfolio = load_portfolio(
+        user_id,
+        portfolio_id
+    )
 
-    current_prices = load_market_prices(portfolio_id)
+    current_prices = load_market_prices(
+        user_id,
+        portfolio_id
+    )
 
     summary = calculate_portfolio_summary(
         portfolio,
@@ -910,7 +847,7 @@ def render_portfolio_page():
             </div>
             <div style="font-size:12px;color:#64809b;margin-top:5px;">
                 Transactions and manually entered market prices
-                are stored in your local SQLite database.
+                are stored in your private TradeSphere account.
             </div>
         </div>
         """,
@@ -1010,7 +947,7 @@ def render_portfolio_page():
 
             submitted = st.form_submit_button(
                 "Save Transaction",
-                use_container_width=True
+                width="stretch"
             )
 
             if submitted:
@@ -1024,6 +961,7 @@ def render_portfolio_page():
                     try:
 
                         save_transaction(
+                            user_id=user_id,
                             portfolio_id=portfolio_id,
                             symbol=symbol,
                             transaction_type=transaction_type,
@@ -1093,7 +1031,7 @@ def render_portfolio_page():
 
                 price_submitted = st.form_submit_button(
                     "Save Market Price",
-                    use_container_width=True
+                    width="stretch"
                 )
 
                 if price_submitted:
@@ -1101,6 +1039,7 @@ def render_portfolio_page():
                     try:
 
                         save_market_price(
+                            user_id=user_id,
                             portfolio_id=portfolio_id,
                             symbol=selected_symbol,
                             current_price=float(new_price)
@@ -1149,7 +1088,7 @@ def render_portfolio_page():
 
             st.dataframe(
                 price_df,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True
             )
 
@@ -1187,7 +1126,7 @@ def render_portfolio_page():
 
         st.dataframe(
             display_df,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -1273,7 +1212,7 @@ def render_portfolio_page():
 
             st.dataframe(
                 allocation_display,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True
             )
 
@@ -1289,7 +1228,7 @@ def render_portfolio_page():
         # PORTFOLIO MONTE CARLO
         # --------------------------------------------------
 
-        render_portfolio_monte_carlo(holdings_df)
+        render_portfolio_monte_carlo(holdings_df, user_id)
 
     else:
 
@@ -1306,7 +1245,10 @@ def render_portfolio_page():
 
     st.subheader("Transaction History")
 
-    transaction_history = get_saved_transactions(portfolio_id)
+    transaction_history = get_saved_transactions(
+        user_id,
+        portfolio_id
+    )
 
     if transaction_history:
 
@@ -1314,7 +1256,7 @@ def render_portfolio_page():
 
         st.dataframe(
             history_df,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -1341,7 +1283,7 @@ def render_portfolio_page():
 
     st.caption(
         "Display Currency: INR (₹) | "
-        "Database: SQLite | "
+        "Account-scoped storage | "
         "Transaction storage: Persistent | "
         "Manual market prices: Persistent | "
         "Live exchange prices: Not connected yet | "

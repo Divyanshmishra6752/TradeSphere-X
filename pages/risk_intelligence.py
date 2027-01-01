@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -371,7 +370,7 @@ def render_market_monte_carlo():
 
     st.plotly_chart(
         fig_paths,
-        use_container_width=True
+        width="stretch"
     )
 
     # ------------------------------------------------------
@@ -418,7 +417,7 @@ def render_market_monte_carlo():
         percentile_data.style.format({
             "Final Investment Value (₹)": lambda value: format_inr(value)
         }),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -568,28 +567,51 @@ def render_risk_intelligence_page():
     """, unsafe_allow_html=True)
 
     # ======================================================
-    # 4. INDEPENDENT MONTE CARLO SECTION
+    # 4. INDEPENDENT MARKET MONTE CARLO SECTION
     # ======================================================
 
     render_market_monte_carlo()
 
     # ======================================================
-    # 5. LOAD SAVED PORTFOLIO
+    # 5. LOAD SIGNED-IN USER'S PORTFOLIO
     # ======================================================
 
     st.divider()
 
     st.markdown("## Portfolio Risk Analytics")
 
+    user_id = st.session_state.get("tradesphere_user_id")
+
+    if (
+        not isinstance(user_id, int)
+        or isinstance(user_id, bool)
+        or user_id <= 0
+    ):
+        st.info(
+            "Sign in to access personal portfolio risk analytics. "
+            "The independent market Monte Carlo tool above remains available."
+        )
+        return
+
+    # Portfolio analysis state is separated by account.
+    risk_report_key = f"tradesphere_risk_report_{user_id}"
+    risk_price_data_key = f"tradesphere_risk_price_data_{user_id}"
+    risk_market_values_key = f"tradesphere_risk_market_values_{user_id}"
+    risk_period_key = f"tradesphere_risk_period_{user_id}"
+    risk_confidence_key = f"tradesphere_risk_confidence_{user_id}"
+    custom_stress_result_key = f"tradesphere_custom_stress_result_{user_id}"
+
     try:
 
-        portfolio_id = get_or_create_default_portfolio()
+        portfolio_id = get_or_create_default_portfolio(user_id)
 
         portfolio = load_portfolio(
+            user_id,
             portfolio_id
         )
 
         current_prices = load_market_prices(
+            user_id,
             portfolio_id
         )
 
@@ -712,7 +734,7 @@ def render_risk_intelligence_page():
             "Historical analysis period",
             ["3mo", "6mo", "1y", "2y", "5y"],
             index=2,
-            key="risk_analysis_period"
+            key=f"risk_analysis_period_{user_id}"
         )
 
     with col2:
@@ -721,7 +743,7 @@ def render_risk_intelligence_page():
             "VaR confidence level",
             [0.95, 0.99],
             format_func=lambda x: f"{int(x * 100)}%",
-            key="risk_confidence_setting"
+            key=f"risk_confidence_setting_{user_id}"
         )
 
     st.caption(
@@ -736,7 +758,7 @@ def render_risk_intelligence_page():
     if st.button(
         "Calculate Portfolio Risk",
         type="primary",
-        key="calculate_portfolio_risk"
+        key=f"calculate_portfolio_risk_{user_id}"
     ):
 
         with st.spinner(
@@ -775,8 +797,8 @@ def render_risk_intelligence_page():
 
                 if len(price_series) < 2:
 
-                    st.session_state["risk_report"] = None
-                    st.session_state["risk_price_data"] = None
+                    st.session_state[risk_report_key] = None
+                    st.session_state[risk_price_data_key] = None
 
                     st.error(
                         "At least two holdings with valid historical "
@@ -793,8 +815,8 @@ def render_risk_intelligence_page():
 
                     if len(price_data) < 30:
 
-                        st.session_state["risk_report"] = None
-                        st.session_state["risk_price_data"] = None
+                        st.session_state[risk_report_key] = None
+                        st.session_state[risk_price_data_key] = None
 
                         st.error(
                             "Not enough common historical observations "
@@ -820,14 +842,14 @@ def render_risk_intelligence_page():
                             )
                         )
 
-                        st.session_state["risk_report"] = report
-                        st.session_state["risk_price_data"] = price_data
-                        st.session_state["risk_market_values"] = usable_values
-                        st.session_state["risk_period"] = period
-                        st.session_state["risk_confidence"] = confidence
+                        st.session_state[risk_report_key] = report
+                        st.session_state[risk_price_data_key] = price_data
+                        st.session_state[risk_market_values_key] = usable_values
+                        st.session_state[risk_period_key] = period
+                        st.session_state[risk_confidence_key] = confidence
 
                         st.session_state.pop(
-                            "custom_stress_result",
+                            custom_stress_result_key,
                             None
                         )
 
@@ -837,9 +859,9 @@ def render_risk_intelligence_page():
 
             except Exception as error:
 
-                st.session_state["risk_report"] = None
-                st.session_state["risk_price_data"] = None
-                st.session_state["risk_market_values"] = {}
+                st.session_state[risk_report_key] = None
+                st.session_state[risk_price_data_key] = None
+                st.session_state[risk_market_values_key] = {}
 
                 st.error(
                     f"Risk calculation failed: {error}"
@@ -849,16 +871,12 @@ def render_risk_intelligence_page():
     # 9. LOAD COMPLETED PORTFOLIO ANALYSIS
     # ======================================================
 
-    report = st.session_state.get(
-        "risk_report"
-    )
+    report = st.session_state.get(risk_report_key)
 
-    price_data = st.session_state.get(
-        "risk_price_data"
-    )
+    price_data = st.session_state.get(risk_price_data_key)
 
     analysis_values = st.session_state.get(
-        "risk_market_values",
+        risk_market_values_key,
         {}
     )
 
@@ -925,7 +943,7 @@ def render_risk_intelligence_page():
         (
             "Historical VaR",
             format_inr(var_data["var_amount"]),
-            f"{int(st.session_state['risk_confidence'] * 100)}% one-day confidence"
+            f"{int(st.session_state[risk_confidence_key] * 100)}% one-day confidence"
         ),
 
         (
@@ -1076,7 +1094,7 @@ def render_risk_intelligence_page():
                 "Estimated Loss (₹)": lambda value: format_inr(value),
                 "Portfolio Loss (%)": "{:.2f}%"
             }),
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -1099,7 +1117,7 @@ def render_risk_intelligence_page():
 
         st.plotly_chart(
             fig_var,
-            use_container_width=True
+            width="stretch"
         )
 
         # --------------------------------------------------
@@ -1134,7 +1152,7 @@ def render_risk_intelligence_page():
                 "Parametric VaR (₹)": lambda value: format_inr(value),
                 "Monte Carlo VaR (₹)": lambda value: format_inr(value)
             }),
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -1178,7 +1196,7 @@ def render_risk_intelligence_page():
 
         st.plotly_chart(
             fig_var_distribution,
-            use_container_width=True
+            width="stretch"
         )
 
         # --------------------------------------------------
@@ -1270,7 +1288,7 @@ def render_risk_intelligence_page():
 
         st.plotly_chart(
             fig_contribution,
-            use_container_width=True
+            width="stretch"
         )
 
         st.dataframe(
@@ -1279,7 +1297,7 @@ def render_risk_intelligence_page():
                 "component_risk": "{:.4f}",
                 "percentage_contribution": "{:.2f}%"
             }),
-            use_container_width=True
+            width="stretch"
         )
 
     # ======================================================
@@ -1309,7 +1327,7 @@ def render_risk_intelligence_page():
 
     st.plotly_chart(
         fig_correlation,
-        use_container_width=True
+        width="stretch"
     )
 
     # ======================================================
@@ -1334,7 +1352,7 @@ def render_risk_intelligence_page():
             "annualized_return_pct": "{:.2f}%",
             "annualized_volatility_pct": "{:.2f}%"
         }),
-        use_container_width=True
+        width="stretch"
     )
 
     # ======================================================
@@ -1377,7 +1395,7 @@ def render_risk_intelligence_page():
 
     st.plotly_chart(
         fig_returns,
-        use_container_width=True
+        width="stretch"
     )
 
     # ======================================================
@@ -1410,7 +1428,7 @@ def render_risk_intelligence_page():
 
     st.plotly_chart(
         fig_drawdown,
-        use_container_width=True
+        width="stretch"
     )
 
     # ======================================================
@@ -1451,7 +1469,7 @@ def render_risk_intelligence_page():
                 "loss_amount": lambda value: format_inr(value),
                 "loss_pct": "{:.2f}%"
             }),
-            use_container_width=True
+            width="stretch"
         )
 
         scenario_chart = px.bar(
@@ -1476,7 +1494,7 @@ def render_risk_intelligence_page():
 
         st.plotly_chart(
             scenario_chart,
-            use_container_width=True
+            width="stretch"
         )
 
         # --------------------------------------------------
@@ -1506,13 +1524,13 @@ def render_risk_intelligence_page():
                     max_value=100.0,
                     value=-10.0,
                     step=1.0,
-                    key=f"stress_shock_{symbol}"
+                    key=f"stress_shock_{user_id}_{symbol}"
                 )
 
         if st.button(
             "Run Custom Stress Test",
             type="primary",
-            key="run_custom_stress"
+            key=f"run_custom_stress_{user_id}"
         ):
 
             custom_result = run_custom_stress_scenario(
@@ -1520,13 +1538,9 @@ def render_risk_intelligence_page():
                 asset_shocks=custom_shocks
             )
 
-            st.session_state[
-                "custom_stress_result"
-            ] = custom_result
+            st.session_state[custom_stress_result_key] = custom_result
 
-        custom_result = st.session_state.get(
-            "custom_stress_result"
-        )
+        custom_result = st.session_state.get(custom_stress_result_key)
 
         if custom_result is not None:
 
@@ -1564,7 +1578,7 @@ def render_risk_intelligence_page():
                     "stressed_value": lambda value: format_inr(value),
                     "weight_pct": "{:.2f}%"
                 }),
-                use_container_width=True
+                width="stretch"
             )
 
         # --------------------------------------------------
@@ -1601,7 +1615,7 @@ def render_risk_intelligence_page():
                     "stressed_value": lambda value: format_inr(value),
                     "weight_pct": "{:.2f}%"
                 }),
-                use_container_width=True
+                width="stretch"
             )
 
         # --------------------------------------------------
@@ -1623,7 +1637,7 @@ def render_risk_intelligence_page():
             max_value=100,
             value=20,
             step=1,
-            key="reverse_stress_target"
+            key=f"reverse_stress_target_{user_id}"
         )
 
         reverse_result = calculate_reverse_stress(

@@ -363,7 +363,7 @@ def render_scenario_analysis():
     if st.button(
         "Generate Scenario Analysis",
         type="primary",
-        use_container_width=True,
+        width="stretch",
         key="generate_options_scenarios"
     ):
 
@@ -577,7 +577,7 @@ def render_scenario_analysis():
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     st.caption(
@@ -613,7 +613,7 @@ def render_scenario_analysis():
 
     st.dataframe(
         display_df,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -626,7 +626,7 @@ def render_scenario_analysis():
         data=scenarios.to_csv(index=False).encode("utf-8"),
         file_name="options_strategy_scenario_analysis.csv",
         mime="text/csv",
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -740,7 +740,7 @@ def render_options_optimization():
     if st.button(
         "Run Options Strategy Optimization",
         type="primary",
-        use_container_width=True,
+        width="stretch",
         key="run_options_optimization"
     ):
 
@@ -884,7 +884,7 @@ def render_options_optimization():
 
     st.dataframe(
         top_strategies,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -977,7 +977,7 @@ def render_options_optimization():
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     # ======================================================
@@ -1012,7 +1012,7 @@ def render_options_optimization():
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
     else:
@@ -1030,7 +1030,7 @@ def render_options_optimization():
 
     st.dataframe(
         ranked,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -1072,7 +1072,7 @@ def render_options_optimization():
         data=ranked.to_csv(index=False).encode("utf-8"),
         file_name="options_strategy_optimization.csv",
         mime="text/csv",
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -1161,7 +1161,7 @@ def render_options_analytics():
     if st.button(
         "Calculate Option Analytics",
         type="primary",
-        use_container_width=True
+        width="stretch"
     ):
 
         try:
@@ -1248,7 +1248,7 @@ def render_options_analytics():
 
         st.dataframe(
             greek_explanations,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -1313,7 +1313,7 @@ def render_options_analytics():
             hovermode="x unified"
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     else:
 
@@ -1385,7 +1385,7 @@ def render_options_analytics():
     if st.button(
         "Generate Payoff Analysis",
         type="primary",
-        use_container_width=True
+        width="stretch"
     ):
 
         try:
@@ -1476,7 +1476,7 @@ def render_options_analytics():
             height=450
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
         st.download_button(
             "Download Single-Leg Payoff CSV",
@@ -1611,7 +1611,7 @@ def render_options_analytics():
 
     st.dataframe(
         strategy_legs_df,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -1622,7 +1622,7 @@ def render_options_analytics():
     if st.button(
         "Calculate Multi-Leg Strategy",
         type="primary",
-        use_container_width=True
+        width="stretch"
     ):
 
         try:
@@ -1823,7 +1823,7 @@ def render_options_analytics():
 
         st.dataframe(
             individual_greeks,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -1919,7 +1919,7 @@ def render_options_analytics():
                 data=greek_export.to_csv(index=False).encode("utf-8"),
                 file_name="combined_strategy_greeks.csv",
                 mime="text/csv",
-                use_container_width=True
+                width="stretch"
             )
 
         with greek_download_col2:
@@ -1929,7 +1929,7 @@ def render_options_analytics():
                 data=individual_greeks.to_csv(index=False).encode("utf-8"),
                 file_name="individual_leg_greeks.csv",
                 mime="text/csv",
-                use_container_width=True
+                width="stretch"
             )
 
         # ==================================================
@@ -2085,7 +2085,7 @@ def render_options_analytics():
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
         # ==================================================
@@ -2110,7 +2110,7 @@ def render_options_analytics():
                 data=strategy_df.to_csv(index=False).encode("utf-8"),
                 file_name="multi_leg_strategy_payoff.csv",
                 mime="text/csv",
-                use_container_width=True
+                width="stretch"
             )
 
         with download_col2:
@@ -2129,7 +2129,7 @@ def render_options_analytics():
                 data=risk_export.to_csv(index=False).encode("utf-8"),
                 file_name="options_strategy_risk_report.csv",
                 mime="text/csv",
-                use_container_width=True
+                width="stretch"
             )
 
     # ======================================================

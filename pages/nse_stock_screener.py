@@ -1008,7 +1008,7 @@ def render_advanced_chart(history, symbol):
 
     st.plotly_chart(
         fig,
-        use_container_width=True,
+        width="stretch",
         config={
             "scrollZoom": True,
             "displaylogo": False,
@@ -1128,7 +1128,7 @@ def render_nse_stock_screener():
 
         st.dataframe(
             filtered_stocks[display_columns],
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -1198,7 +1198,7 @@ def render_nse_stock_screener():
 
     load_button = st.button(
         "Load Advanced Stock Analysis",
-        use_container_width=True,
+        width="stretch",
         type="primary"
     )
 
@@ -1563,7 +1563,7 @@ def render_nse_stock_screener():
                 "Date",
                 ascending=False
             ).head(100),
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 

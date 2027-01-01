@@ -411,7 +411,7 @@ def render_calculation_explainer(
                 "Risk Contribution (%)": "{:.2f}%",
                 "Investment Amount (₹)": "₹{:,.2f}"
             }),
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -461,7 +461,7 @@ def render_calculation_explainer(
             breakdown["annualized_covariance"].style.format(
                 "{:.6f}"
             ),
-            use_container_width=True
+            width="stretch"
         )
 
         st.caption(
@@ -518,7 +518,7 @@ def render_calculation_explainer(
             breakdown["correlation_matrix"].style.format(
                 "{:.2f}"
             ),
-            use_container_width=True
+            width="stretch"
         )
 
         st.markdown("### 7. Understanding portfolio concentration")
@@ -799,7 +799,7 @@ def render_single_stock_analysis(
     if st.button(
         "Analyse This Company",
         type="primary",
-        use_container_width=True,
+        width="stretch",
         key="run_single_stock_analysis"
     ):
 
@@ -997,7 +997,7 @@ def render_single_stock_analysis(
         font=dict(color="#244766")
     )
 
-    st.plotly_chart(price_fig, use_container_width=True)
+    st.plotly_chart(price_fig, width="stretch")
 
     with st.expander("Show the single-stock calculation"):
 
@@ -1102,7 +1102,7 @@ def render_amount_based_portfolio(
 
     if st.button(
         "Calculate My Rupee-Based Portfolio",
-        use_container_width=True,
+        width="stretch",
         type="primary",
         key="calculate_amount_portfolio"
     ):
@@ -1167,7 +1167,7 @@ def render_amount_based_portfolio(
                 allocation,
                 "Your Investment Allocation"
             ),
-            use_container_width=True
+            width="stretch"
         )
 
         st.dataframe(
@@ -1175,7 +1175,7 @@ def render_amount_based_portfolio(
                 "Weight (%)": "{:.2f}%",
                 "Investment Amount (₹)": "₹{:,.2f}"
             }),
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -1372,7 +1372,7 @@ def render_portfolio_improvement(
         if isinstance(risk_contributions, pd.DataFrame):
             st.dataframe(
                 risk_contributions,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True
             )
 
@@ -1383,7 +1383,7 @@ def render_portfolio_improvement(
         if isinstance(correlation_matrix, pd.DataFrame):
             st.dataframe(
                 correlation_matrix.style.format("{:.2f}"),
-                use_container_width=True
+                width="stretch"
             )
 
         suggestions = diagnostics.get("suggestions", [])
@@ -1421,7 +1421,7 @@ def render_portfolio_improvement(
     if st.button(
         "Find Alternative Portfolio Combinations",
         type="primary",
-        use_container_width=True,
+        width="stretch",
         key="generate_alternative_scenarios"
     ):
 
@@ -1492,7 +1492,7 @@ def render_portfolio_improvement(
 
         st.dataframe(
             alternative_comparison,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -1533,7 +1533,7 @@ def render_portfolio_improvement(
 
                     st.dataframe(
                         allocation,
-                        use_container_width=True,
+                        width="stretch",
                         hide_index=True
                     )
 
@@ -1570,7 +1570,7 @@ def render_portfolio_improvement(
                         scenario_table.style.format({
                             "Weight (%)": "{:.2f}%"
                         }),
-                        use_container_width=True,
+                        width="stretch",
                         hide_index=True
                     )
 
@@ -1609,7 +1609,7 @@ def render_portfolio_improvement(
 
             st.dataframe(
                 allocation_comparison,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True
             )
 
@@ -1861,7 +1861,7 @@ def render_portfolio_optimization_page():
 
     if st.button(
         "Calculate My Portfolio",
-        use_container_width=True,
+        width="stretch",
         type="primary",
         key="run_multi_stock_optimization"
     ):
@@ -2088,7 +2088,7 @@ def render_portfolio_optimization_page():
             "Volatility (%)": "{:.2f}%",
             "Sharpe Ratio": "{:.3f}"
         }),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -2099,7 +2099,7 @@ def render_portfolio_optimization_page():
 
     st.plotly_chart(
         create_comparison_chart(comparison),
-        use_container_width=True
+        width="stretch"
     )
 
     # ------------------------------------------------------
@@ -2134,7 +2134,7 @@ def render_portfolio_optimization_page():
 
         st.plotly_chart(
             create_frontier_chart(frontier, comparison),
-            use_container_width=True
+            width="stretch"
         )
 
     else:
@@ -2195,7 +2195,7 @@ def render_portfolio_optimization_page():
                     allocation,
                     selected_strategy + " Allocation"
                 ),
-                use_container_width=True
+                width="stretch"
             )
 
         with right:
@@ -2227,7 +2227,7 @@ def render_portfolio_optimization_page():
             allocation.style.format({
                 "Weight (%)": "{:.2f}%"
             }),
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -2312,7 +2312,7 @@ def render_portfolio_optimization_page():
 
     if st.button(
         "Calculate My Custom Portfolio",
-        use_container_width=True,
+        width="stretch",
         key="calculate_custom_portfolio"
     ):
 
@@ -2353,7 +2353,7 @@ def render_portfolio_optimization_page():
                         custom_result["allocation"],
                         "Your Custom Allocation"
                     ),
-                    use_container_width=True
+                    width="stretch"
                 )
 
             with custom_col2:
@@ -2363,7 +2363,7 @@ def render_portfolio_optimization_page():
                 custom_result["allocation"].style.format({
                     "Weight (%)": "{:.2f}%"
                 }),
-                use_container_width=True,
+                width="stretch",
                 hide_index=True
             )
 
@@ -2414,7 +2414,7 @@ def render_portfolio_optimization_page():
 
     st.plotly_chart(
         create_performance_chart(prices),
-        use_container_width=True
+        width="stretch"
     )
 
     # ------------------------------------------------------
@@ -2432,7 +2432,7 @@ def render_portfolio_optimization_page():
             data=comparison.to_csv(index=False).encode("utf-8"),
             file_name="tradesphere_strategy_comparison.csv",
             mime="text/csv",
-            use_container_width=True
+            width="stretch"
         )
 
     with download_col2:
@@ -2445,7 +2445,7 @@ def render_portfolio_optimization_page():
             ).to_csv(index=False).encode("utf-8"),
             file_name="tradesphere_efficient_frontier.csv",
             mime="text/csv",
-            use_container_width=True
+            width="stretch"
         )
 
     # ------------------------------------------------------

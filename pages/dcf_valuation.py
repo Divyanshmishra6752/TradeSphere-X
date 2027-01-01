@@ -174,7 +174,7 @@ def render_dcf_sensitivity_analysis(
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     # ------------------------------------------------------
@@ -197,7 +197,7 @@ def render_dcf_sensitivity_analysis(
 
     st.dataframe(
         matrix_display,
-        use_container_width=True
+        width="stretch"
     )
 
     st.caption(
@@ -296,7 +296,7 @@ def render_dcf_sensitivity_analysis(
         data=matrix.to_csv().encode("utf-8"),
         file_name="tradesphere_dcf_sensitivity.csv",
         mime="text/csv",
-        use_container_width=True
+        width="stretch"
     )
 
     # ------------------------------------------------------
@@ -583,7 +583,7 @@ def render_dcf_valuation(result, symbol, currency="INR"):
         calculate_button = st.form_submit_button(
             "Calculate DCF Intrinsic Value",
             type="primary",
-            use_container_width=True
+            width="stretch"
         )
 
     # ------------------------------------------------------
@@ -767,7 +767,7 @@ def render_dcf_valuation(result, symbol, currency="INR"):
 
     st.dataframe(
         breakdown_display,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -817,7 +817,7 @@ def render_dcf_valuation(result, symbol, currency="INR"):
 
     st.dataframe(
         projection_display,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -874,7 +874,7 @@ def render_dcf_valuation(result, symbol, currency="INR"):
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
     # ------------------------------------------------------
@@ -944,7 +944,7 @@ def render_dcf_valuation(result, symbol, currency="INR"):
             f"tradesphere_{symbol.lower()}_dcf_projection.csv"
         ),
         mime="text/csv",
-        use_container_width=True
+        width="stretch"
     )
 
     # ------------------------------------------------------

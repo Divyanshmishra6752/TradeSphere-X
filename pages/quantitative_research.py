@@ -655,7 +655,7 @@ def render_support_resistance(symbol):
     analyse_sr = st.button(
         "Analyse 1-Hour Support & Resistance",
         type="primary",
-        use_container_width=True,
+        width="stretch",
         key="analyse_support_resistance"
     )
 
@@ -809,7 +809,7 @@ def render_support_resistance(symbol):
 
         st.plotly_chart(
             chart,
-            use_container_width=True
+            width="stretch"
         )
 
         st.subheader("Detected Price Zones")
@@ -824,7 +824,7 @@ def render_support_resistance(symbol):
 
             st.dataframe(
                 summary,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True
             )
 
@@ -863,7 +863,7 @@ def render_support_resistance(symbol):
                         "Date",
                         ascending=False
                     ),
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True
                 )
 
@@ -877,7 +877,7 @@ def render_support_resistance(symbol):
 
         st.dataframe(
             data.sort_index(ascending=False),
-            use_container_width=True
+            width="stretch"
         )
 
         hourly_csv = data.to_csv().encode("utf-8")
@@ -887,7 +887,7 @@ def render_support_resistance(symbol):
             data=hourly_csv,
             file_name=f"{symbol}_hourly_market_data.csv",
             mime="text/csv",
-            use_container_width=True
+            width="stretch"
         )
 
         st.caption(
@@ -1041,7 +1041,7 @@ def render_sr_strategy_builder(symbol):
     run_sr_backtest = st.button(
         "Run S&R Walk-Forward Backtest",
         type="primary",
-        use_container_width=True,
+        width="stretch",
         key="run_sr_walk_forward"
     )
 
@@ -1230,7 +1230,7 @@ def render_sr_strategy_builder(symbol):
 
             st.plotly_chart(
                 equity_chart,
-                use_container_width=True
+                width="stretch"
             )
 
             st.subheader("Strategy Drawdown")
@@ -1259,7 +1259,7 @@ def render_sr_strategy_builder(symbol):
 
             st.plotly_chart(
                 drawdown_chart,
-                use_container_width=True
+                width="stretch"
             )
 
         st.subheader("Walk-Forward Signal History")
@@ -1296,7 +1296,7 @@ def render_sr_strategy_builder(symbol):
                     "Signal Date",
                     ascending=False
                 ),
-                use_container_width=True,
+                width="stretch",
                 hide_index=True
             )
 
@@ -1309,7 +1309,7 @@ def render_sr_strategy_builder(symbol):
                 data=signals_csv,
                 file_name=f"{symbol}_sr_signals.csv",
                 mime="text/csv",
-                use_container_width=True
+                width="stretch"
             )
 
         else:
@@ -1341,7 +1341,7 @@ def render_sr_strategy_builder(symbol):
 
             st.dataframe(
                 trade_display,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True
             )
 
@@ -1354,7 +1354,7 @@ def render_sr_strategy_builder(symbol):
                 data=trade_csv,
                 file_name=f"{symbol}_sr_trades.csv",
                 mime="text/csv",
-                use_container_width=True
+                width="stretch"
             )
 
         else:
@@ -1462,7 +1462,7 @@ def render_quantitative_research_page():
     analyse_button = st.button(
         "Run Quantitative Analysis",
         type="primary",
-        use_container_width=True
+        width="stretch"
     )
 
     # --------------------------------------------------
@@ -1685,7 +1685,7 @@ def render_quantitative_research_page():
 
         st.plotly_chart(
             price_chart,
-            use_container_width=True
+            width="stretch"
         )
 
         # --------------------------------------------------
@@ -1722,7 +1722,7 @@ def render_quantitative_research_page():
 
         st.plotly_chart(
             return_chart,
-            use_container_width=True
+            width="stretch"
         )
 
         # --------------------------------------------------
@@ -1755,7 +1755,7 @@ def render_quantitative_research_page():
 
             st.plotly_chart(
                 return_histogram,
-                use_container_width=True
+                width="stretch"
             )
 
         else:
@@ -1804,7 +1804,7 @@ def render_quantitative_research_page():
 
         st.plotly_chart(
             rsi_chart,
-            use_container_width=True
+            width="stretch"
         )
 
         # --------------------------------------------------
@@ -1959,7 +1959,7 @@ def render_quantitative_research_page():
             run_backtest = st.button(
                 "Run Technical Strategy Backtest",
                 type="primary",
-                use_container_width=True,
+                width="stretch",
                 key="run_strategy_backtest"
             )
 
@@ -2090,7 +2090,7 @@ def render_quantitative_research_page():
 
                 st.plotly_chart(
                     equity_chart,
-                    use_container_width=True
+                    width="stretch"
                 )
 
                 st.subheader("Strategy Drawdown")
@@ -2119,7 +2119,7 @@ def render_quantitative_research_page():
 
                 st.plotly_chart(
                     drawdown_chart,
-                    use_container_width=True
+                    width="stretch"
                 )
 
                 st.subheader("Trade History")
@@ -2128,7 +2128,7 @@ def render_quantitative_research_page():
 
                     st.dataframe(
                         result["trades"],
-                        use_container_width=True,
+                        width="stretch",
                         hide_index=True
                     )
 
@@ -2141,7 +2141,7 @@ def render_quantitative_research_page():
                         data=trade_csv,
                         file_name=f"{selected_symbol}_technical_trades.csv",
                         mime="text/csv",
-                        use_container_width=True
+                        width="stretch"
                     )
 
                 else:
@@ -2211,7 +2211,7 @@ def render_quantitative_research_page():
 
         st.dataframe(
             df[available_columns].sort_index(ascending=False),
-            use_container_width=True
+            width="stretch"
         )
 
         # --------------------------------------------------
@@ -2225,7 +2225,7 @@ def render_quantitative_research_page():
             data=csv_data,
             file_name=f"{selected_symbol}_quantitative_analysis.csv",
             mime="text/csv",
-            use_container_width=True
+            width="stretch"
         )
 
         st.divider()

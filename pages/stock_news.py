@@ -96,7 +96,7 @@ def render_stock_news_page():
 
         search_clicked = st.form_submit_button(
             "Search Company News",
-            use_container_width=True,
+            width="stretch",
             type="primary",
         )
 
@@ -373,7 +373,7 @@ def render_stock_news_page():
 
     st.dataframe(
         ranking_df,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 

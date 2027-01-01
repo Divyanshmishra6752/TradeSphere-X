@@ -285,7 +285,7 @@ def render_strategy_robustness(
     if st.button(
         "Run Robustness Validation",
         type="primary",
-        use_container_width=True,
+        width="stretch",
         key=f"run_robustness_{symbol}"
     ):
 
@@ -382,7 +382,7 @@ def render_strategy_robustness(
 
     st.dataframe(
         comparison_table,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -412,7 +412,7 @@ def render_strategy_robustness(
 
     st.plotly_chart(
         comparison_chart,
-        use_container_width=True
+        width="stretch"
     )
 
     st.caption(
@@ -454,7 +454,7 @@ def render_strategy_robustness(
 
     st.dataframe(
         walk_forward_result["windows"],
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -484,7 +484,7 @@ def render_strategy_robustness(
 
     st.plotly_chart(
         wf_chart,
-        use_container_width=True
+        width="stretch"
     )
 
     # ------------------------------------------------------
@@ -503,7 +503,7 @@ def render_strategy_robustness(
 
     st.dataframe(
         sensitivity_result,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -534,7 +534,7 @@ def render_strategy_robustness(
 
         st.plotly_chart(
             sensitivity_chart,
-            use_container_width=True
+            width="stretch"
         )
 
     st.caption(
@@ -586,7 +586,7 @@ def render_strategy_robustness(
             data=report_csv,
             file_name=f"{symbol}_period_comparison.csv",
             mime="text/csv",
-            use_container_width=True
+            width="stretch"
         )
 
     with export_col2:
@@ -596,7 +596,7 @@ def render_strategy_robustness(
             data=walk_forward_csv,
             file_name=f"{symbol}_walk_forward.csv",
             mime="text/csv",
-            use_container_width=True
+            width="stretch"
         )
 
     with export_col3:
@@ -606,7 +606,7 @@ def render_strategy_robustness(
             data=sensitivity_csv,
             file_name=f"{symbol}_parameter_sensitivity.csv",
             mime="text/csv",
-            use_container_width=True
+            width="stretch"
         )
 
 
@@ -716,7 +716,7 @@ def render_strategy_monte_carlo(
     if st.button(
         "Run Strategy Monte Carlo Simulation",
         type="primary",
-        use_container_width=True,
+        width="stretch",
         key=f"run_strategy_monte_carlo_{symbol}"
     ):
 
@@ -890,7 +890,7 @@ def render_strategy_monte_carlo(
 
     st.plotly_chart(
         distribution_chart,
-        use_container_width=True
+        width="stretch"
     )
 
     # ------------------------------------------------------
@@ -970,7 +970,7 @@ def render_strategy_monte_carlo(
 
     st.plotly_chart(
         path_chart,
-        use_container_width=True
+        width="stretch"
     )
 
     # ------------------------------------------------------
@@ -1021,7 +1021,7 @@ def render_strategy_monte_carlo(
 
     st.plotly_chart(
         drawdown_chart,
-        use_container_width=True
+        width="stretch"
     )
 
     # ------------------------------------------------------
@@ -1060,7 +1060,7 @@ def render_strategy_monte_carlo(
 
     st.dataframe(
         percentile_table,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -1089,7 +1089,7 @@ def render_strategy_monte_carlo(
             data=simulation_csv,
             file_name=f"{symbol}_strategy_monte_carlo.csv",
             mime="text/csv",
-            use_container_width=True
+            width="stretch"
         )
 
     with export_col2:
@@ -1099,7 +1099,7 @@ def render_strategy_monte_carlo(
             data=percentile_csv,
             file_name=f"{symbol}_monte_carlo_percentiles.csv",
             mime="text/csv",
-            use_container_width=True
+            width="stretch"
         )
 
     # ------------------------------------------------------
@@ -1526,7 +1526,7 @@ def render_advanced_strategy_builder(symbol, data):
     run_button = st.button(
         "Run Advanced Strategy Backtest",
         type="primary",
-        use_container_width=True,
+        width="stretch",
         key="run_advanced_strategy"
     )
 
@@ -1733,7 +1733,7 @@ def render_advanced_strategy_builder(symbol, data):
 
         st.plotly_chart(
             equity_chart,
-            use_container_width=True
+            width="stretch"
         )
 
         # --------------------------------------------------
@@ -1766,7 +1766,7 @@ def render_advanced_strategy_builder(symbol, data):
 
         st.plotly_chart(
             drawdown_chart,
-            use_container_width=True
+            width="stretch"
         )
 
         # --------------------------------------------------
@@ -1781,7 +1781,7 @@ def render_advanced_strategy_builder(symbol, data):
 
             st.dataframe(
                 trades,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True
             )
 
@@ -1794,7 +1794,7 @@ def render_advanced_strategy_builder(symbol, data):
                 data=trade_csv,
                 file_name=f"{symbol}_advanced_strategy_trades.csv",
                 mime="text/csv",
-                use_container_width=True
+                width="stretch"
             )
 
         else:
@@ -1813,7 +1813,7 @@ def render_advanced_strategy_builder(symbol, data):
 
         st.dataframe(
             signal_data,
-            use_container_width=True
+            width="stretch"
         )
 
         st.warning(

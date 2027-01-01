@@ -4,3 +4,10 @@ primaryColor = "#36C5F0"
 backgroundColor = "#071426"
 secondaryBackgroundColor = "#0B1B30"
 textColor = "#F4F8FF"
+
+[server]
+headless = true
+enableCORS = true
+corsAllowedOrigins = ["http://localhost:8501", "http://127.0.0.1:8501"]
+allowedHosts = ["localhost", "127.0.0.1"]
+enableXsrfProtection = true

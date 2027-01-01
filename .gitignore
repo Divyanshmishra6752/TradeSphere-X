@@ -27,3 +27,15 @@ Thumbs.db
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Streamlit authentication secrets
+.streamlit/secrets.toml
+
+# Local backups and temporary deployment files
+*.bak
+*.backup
+*.deploy_backup
+*.before_*
+
+# Local landing-page backup
+*.landing_backup
