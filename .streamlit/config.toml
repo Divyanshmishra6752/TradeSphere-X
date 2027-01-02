@@ -4,3 +4,5 @@ primaryColor = "#36A9E1"
 backgroundColor = "#F4F9FF"
 secondaryBackgroundColor = "#E8F3FC"
 textColor = "#173B57"
+[secrets]
+files = ["/etc/secrets/secrets.toml"]
